@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+
+<project name="mc.iris.cvs" basedir="." default="alles">
+
+	<property file="build-cvs.properties" />
+	
+	<property name="build.dir.base"    value="c:/temp/changelogs" />
+	<property name="repository.server" value="nt4.mch"/>
+	<property name="repository.path"   value="d:/cvsrepo/mc"/>
+	<!-- <property name="changelog.xsl"  value="c:/Prog/apache/ant-1.6.2/etc/changelog.xsl" /> -->
+	<property name="changelog.xsl"  value="changelog.xsl" />
+	<property name="days-in-past"   value="90" />
+	<property name="cvsweb"         value="http://cvs.apache.org/viewcvs/"/>
+
+	<!-- ============================================================ -->
+	<!-- Alles                                                         -->
+	<!-- ============================================================ -->
+	<!-- Kan niet want ${module} krijgt maar 1x een waarde b.v.
+	<target name="alles" description="alle histories opbouwen" depends="iris, iris.cs, dtp" />
+	-->
+	<target name="alles" description="cvs history van alles">
+		<antcall target="mc.mseries"    ><param name="module" value="mc.mseries"    /></antcall>
+		<antcall target="mc.base"       ><param name="module" value="mc.base"       /></antcall>
+		<antcall target="iris"          ><param name="module" value="mc.iris"       /></antcall>
+		<antcall target="iris.cs"       ><param name="module" value="mc.iris.cs"    /></antcall>
+		<antcall target="dtp"           ><param name="module" value="mc.dtp"        /></antcall>
+		<antcall target="dtp.shared"    ><param name="module" value="mc.dtp.shared" /></antcall>
+		<antcall target="mc.xnet.achmea"><param name="module" value="mc.xnet.achmea"/></antcall>
+		<antcall target="xnet.build"    ><param name="module" value="xnet.build"    /></antcall>
+		<antcall target="xnet.prov.dtp" ><param name="module" value="xnet.prov.dtp" /></antcall>
+		<antcall target="xnet.maxc"     ><param name="module" value="xnet.maxc"     /></antcall>
+		<antcall target="xnet.odin"     ><param name="module" value="xnet.odin"     /></antcall>
+		<antcall target="xnet.ratecard" ><param name="module" value="xnet.ratecard" /></antcall>
+		<antcall target="pu.php.sf_sandbox"><param name="module" value="pu.php.sf_sandbox" /></antcall>
+	</target>
+	
+	<!-- ============================================================ -->
+	<!-- De eigenlijke build                                          -->
+	<!-- ============================================================ -->
+	<target name="build-changelog">
+		<mkdir dir="${build.dir}" />
+		<cvs          cvsRoot=":pserver:${user}:${password}@${repository.server}:${repository.path}" package="${module}" dest="${build.dir}" />
+		<cvschangelog cvsRoot=":pserver:${user}:${password}@${repository.server}:${repository.path}" package="${module}" dir ="${build.dir}" destfile="${build.dir}/cvslog.xml" daysinpast="${days-in-past}"/>
+
+		<xslt in="${build.dir}/cvslog.xml" out="${build.dir}/cvslog.html" style="${changelog.xsl}">
+			<param name="title"  expression="${module} ChangeLog"/>
+			<param name="module" expression="${module}"/>
+			<param name="cvsweb" expression="${cvsweb}"/>
+		</xslt>
+	</target>
+
+	<!-- ============================================================ -->
+	<!-- mseries                                                      -->
+	<!-- ============================================================ -->
+	<target name="mc.mseries.properties">
+		<property name="build.dir" value="${build.dir.base}/mc.mseries" />
+		<property name="module" value="mc.mseries" />
+	</target>
+	<target name="mc.mseries" description="cvs history van mc.mseries" depends="mc.mseries.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- mc base                                                      -->
+	<!-- ============================================================ -->
+	<target name="mc.base.properties">
+		<property name="build.dir" value="${build.dir.base}/mc.base" />
+		<property name="module" value="mc.base" />
+	</target>
+	<target name="mc.base" description="cvs history van mc.base" depends="mc.base.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- iris                                                         -->
+	<!-- ============================================================ -->
+	<target name="iris.properties">
+		<property name="build.dir" value="${build.dir.base}/iris" />
+		<property name="module" value="mc.iris" />
+	</target>
+	<target name="iris" description="cvs history van iris" depends="iris.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- iris.cs                                                      -->
+	<!-- ============================================================ -->
+	<target name="iris.cs.properties">
+		<property name="build.dir" value="${build.dir.base}/iris.cs" />
+		<property name="module" value="mc.iris.cs" />
+	</target>
+	<target name="iris.cs" description="cvs history van iris.cs" depends="iris.cs.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- dtp                                                      -->
+	<!-- ============================================================ -->
+	<target name="dtp.properties">
+		<property name="build.dir" value="${build.dir.base}/dtp" />
+		<property name="module" value="mc.dtp" />
+	</target>
+	<target name="dtp" description="cvs history van dtp" depends="dtp.properties, build-changelog" />
+	<target name="dtp.shared.properties">
+		<property name="build.dir" value="${build.dir.base}/dtp.shared" />
+		<property name="module" value="mc.dtp.shared" />
+	</target>
+	<target name="dtp.shared" description="cvs history van dtp.shared" depends="dtp.shared.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- xnet achmea (java)                                                 -->
+	<!-- ============================================================ -->
+	<target name="mc.xnet.achmea.properties">
+		<property name="build.dir" value="${build.dir.base}/mc.xnet.achmea" />
+		<property name="module" value="mc.xnet.achmea" />
+	</target>
+	<target name="mc.xnet.achmea" description="cvs history van mc.xnet.achmea" depends="mc.xnet.achmea.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- xnet (build)                                                 -->
+	<!-- ============================================================ -->
+	<target name="xnet.build.properties">
+		<property name="build.dir" value="${build.dir.base}/xnet.build" />
+		<property name="module" value="xnet.build" />
+	</target>
+	<target name="xnet.build" description="cvs history van xnet.build" depends="xnet.build.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- xnet.iris   -->
+	<!-- ============================================================ -->
+	<target name="xnet.iris.properties">
+		<property name="build.dir" value="${build.dir.base}/xnet.iris" />
+		<property name="module" value="xnet.iris" />
+	</target>
+	<target name="xnet.iris" description="cvs history van xnet.iris" depends="xnet.iris.properties, build-changelog" />
+
+	<!-- ============================================================ -->
+	<!-- xnet div                                                     -->
+	<!-- ============================================================ -->
+	<target name="xnet.maxc" description="cvs history van xnet.maxc" depends="xnet.maxc.properties, build-changelog" />
+	<target name="xnet.maxc.properties">
+		<property name="build.dir" value="${build.dir.base}/xnet.maxc" />
+		<property name="module" value="xnet.maxc" />
+	</target>
+	<target name="xnet.odin" description="cvs history van xnet.odin" depends="xnet.odin.properties, build-changelog" />
+	<target name="xnet.odin.properties">
+		<property name="build.dir" value="${build.dir.base}/xnet.odin" />
+		<property name="module" value="xnet.odin" />
+	</target>
+			<target name="xnet.ratecard" description="cvs history van xnet.ratecard" depends="xnet.ratecard.properties, build-changelog" />
+			<target name="xnet.ratecard.properties">
+				<property name="build.dir" value="${build.dir.base}/xnet.ratecard" />
+				<property name="module" value="xnet.ratecard" />
+			</target>
+
+	<!-- ============================================================ -->
+	<!-- Div                                                          -->
+	<!-- ============================================================ -->
+	<target name="pu.php.sf_sandbox.properties">
+		<property name="build.dir" value="${build.dir.base}/pu.php.sf_sandbox" />
+		<property name="module" value="pu.php.sf_sandbox" />
+	</target>
+	<target name="pu.php.sf_sandbox" description="cvs history van pu.php.sf_sandbox" depends="pu.php.sf_sandbox.properties, build-changelog" />
+
+</project>

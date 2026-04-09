@@ -1,0 +1,76 @@
+Hoe je de junit source kunt bekijken: je voegt eenvoudig al die maven dependencies toe, en je behoudt
+de junit library van Eclipse. (Bijna?) alle source kunt je nu zien. Ik zou als je klaar bent met de source 
+bekijken, weer de maven dependencies afsterren, want met alleen de Ecliopse junit5 doet alles het.
+
+Dit zijn de pom.xml toevoegingen:
+		<dependency>
+		    <groupId>org.junit.platform</groupId>
+		    <artifactId>junit-platform-suite</artifactId>
+		    <version>${junit-platform-version}</version>
+		    <scope>test</scope>
+		</dependency>
+		<dependency>
+		    <groupId>org.junit.platform</groupId>
+		    <artifactId>junit-platform-launcher</artifactId>
+		    <version>${junit-platform-version}</version>
+		    <scope>test</scope>
+		</dependency>
+		<dependency>
+		    <groupId>org.junit.platform</groupId>
+		    <artifactId>junit-platform-runner</artifactId>
+		    <version>${junit-platform-version}</version>
+		    <scope>test</scope>
+		</dependency>
+		<dependency>
+		    <groupId>org.junit.vintage</groupId>
+		    <artifactId>junit-vintage-engine</artifactId>
+		    <version>${junit-jupiter-version}</version>
+		    <scope>test</scope>
+		</dependency>
+		<dependency>
+		    <groupId>org.junit.jupiter</groupId>
+		    <artifactId>junit-jupiter-api</artifactId>
+		    <version>${junit-jupiter-version}</version>
+		    <scope>test</scope>
+		</dependency>
+	  <dependency>
+	    <groupId>org.junit.jupiter</groupId>
+	    <artifactId>junit-jupiter-engine</artifactId>
+	    <version>5.11.0-M2</version>
+	    <scope>test</scope>
+		</dependency>
+		<dependency>
+		    <groupId>org.junit.jupiter</groupId>
+		    <artifactId>junit-jupiter-migrationsupport</artifactId>
+		    <version>${junit-jupiter-version}</version>
+		    <scope>test</scope>
+		</dependency>
+		<dependency>
+		    <groupId>org.junit.jupiter</groupId>
+		    <artifactId>junit-jupiter-params</artifactId>
+		    <version>${junit-jupiter-version}</version>
+		    <scope>test</scope>
+		</dependency>
+		<dependency>
+	    <groupId>org.hamcrest</groupId>
+	    <artifactId>hamcrest</artifactId>
+	    <version>3.0</version>
+	    <scope>test</scope>
+		</dependency>
+		<!-- @@NOG Uitzoeken wat dit is	
+		<dependency>
+		    <groupId>org.junit</groupId>
+		    <artifactId>junit-bom</artifactId>
+		    <version>${junit-jupiter-version}</version>
+		    <type>pom</type>
+		    <scope>test</scope>
+		</dependency>
+		-->
+	</dependencies>
+	   <properties>
+<!-- Dit was de oorspronkelijke versie        
+	      <junit-jupiter-version>6.0.0.RC2</junit-jupiter-version>-->
+        <junit-jupiter-version>5.11.0-M2</junit-jupiter-version>
+        <junit-platform-version>1.13.4</junit-platform-version>
+    </properties>
+
